@@ -2,7 +2,7 @@
 
 Check the first `npx` command in a Node package's README from an empty working directory. A linter that correctly reports a finding can exit 1 and pass. This caught a real example that relied on a file present only in the author's checkout.
 
-Local MIT alpha · Node 20+ · no runtime or development dependencies. The package is marked private to prevent accidental publication.
+MIT alpha · Node 20+ · no runtime or development dependencies. Published to npm as `@veillelabs/firstrun`.
 
 ## Try it
 
@@ -58,4 +58,4 @@ Only use packages you trust. FirstRun starts the installed bin directly with Nod
 
 ## Development and release
 
-Run `npm ci --offline --ignore-scripts --no-audit` and `npm run verify`. The read-only workflow checks Node 20, 22, 24 and 26 on pull requests or manual dispatch. Use `npm pack --ignore-scripts` to prepare a local candidate. Keep the private flag until a public package name, maintainer, support scope and release process are approved. Track the next steps in [ROADMAP.md](ROADMAP.md).
+Run `npm ci --offline --ignore-scripts --no-audit` and `npm run verify`. The read-only workflow checks Node 20, 22, 24 and 26 on pull requests or manual dispatch. Use `npm pack --ignore-scripts` to prepare a local candidate. Release with `npm publish --access public` from a clean, verified tree on `main`. Track the next steps in [ROADMAP.md](ROADMAP.md).
