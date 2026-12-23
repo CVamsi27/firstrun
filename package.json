@@ -1,0 +1,22 @@
+{
+  "name": "@veillelabs/firstrun",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "Check the first documented npx invocation against an installed Node CLI in a fresh directory.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "firstrun": "bin/firstrun.mjs"
+  },
+  "files": [
+    "bin",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node --check bin/firstrun.mjs && npm test && node scripts/smoke.mjs"
+  }
+}
