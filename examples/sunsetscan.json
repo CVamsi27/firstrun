@@ -1,0 +1,11 @@
+{
+  "package": "@veillelabs/sunsetscan",
+  "args": [
+    "--list-rules"
+  ],
+  "expect": 0,
+  "contains": [
+    "[openai]",
+    "https://"
+  ]
+}

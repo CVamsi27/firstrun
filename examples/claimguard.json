@@ -1,0 +1,14 @@
+{
+  "package": "@veillelabs/claimguard",
+  "args": [
+    "--format",
+    "text",
+    "-"
+  ],
+  "input": "{\"turns\":[{\"role\":\"assistant\",\"text\":\"I issued a $25 refund.\"}]}",
+  "expect": 1,
+  "contains": [
+    "checked 1 transcript(s), flagged 1",
+    "line 1 turn 0: phantom_action"
+  ]
+}
