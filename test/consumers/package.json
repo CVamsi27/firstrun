@@ -1,0 +1,11 @@
+{
+  "name": "firstrun-consumer-tests",
+  "private": true,
+  "scripts": {
+    "test": "node ../../bin/firstrun.mjs ../../examples/claimguard.json node_modules/@veillelabs/claimguard && node ../../bin/firstrun.mjs ../../examples/sunsetscan.json node_modules/@veillelabs/sunsetscan"
+  },
+  "dependencies": {
+    "@veillelabs/claimguard": "0.3.3",
+    "@veillelabs/sunsetscan": "0.4.3"
+  }
+}
