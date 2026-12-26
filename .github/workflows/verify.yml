@@ -22,3 +22,8 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --offline --no-audit
       - run: npm run verify
+      - name: Check published CLI examples against locked packages
+        working-directory: test/consumers
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
