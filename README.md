@@ -43,7 +43,7 @@ printf '%s\n' 'bad example' | npx @example/lint --text -
 
 - The first non-comment line mentioning `npx` inside a bare, `sh`, `bash`, `zsh`, `shell` or `console` fence must match. An initial `$ ` prompt is optional. Backtick and tilde fences work. Prose, setup lines without `npx` and other languages are ignored.
 - `args` is a list of literal words consisting of letters, digits and `_./:=@-`. Omit `input` for a plain invocation. An input line cannot contain a single quote, NUL, CR or LF. Variables, continuations, shell expansion and arbitrary pipelines are unsupported.
-- `expect` is an exit status from 0 to 255. `contains` is a nonempty string or array of nonempty strings, all required in stdout. Optional `version` pins the installed manifest. Optional `timeoutMs` defaults to 8000 and is limited to 60000.
+- `expect` is an exit status from 0 to 255. `contains` is a nonempty string or array of nonempty strings, all required in stdout. If an assertion fails, `missingContainsIndexes` lists its zero-based position in `contains` without printing the expected text or the output. A single string has index 0. Optional `version` pins the installed manifest. Optional `timeoutMs` defaults to 8000 and is limited to 60000.
 - The command uses the package's sole bin, a shared alias target or the bin matching its unscoped name. The entry must be a JavaScript file inside the package.
 
 ## What the result means

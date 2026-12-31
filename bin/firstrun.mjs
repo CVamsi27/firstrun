@@ -107,10 +107,12 @@ function check([file, directory, preview]) {
     if (result.error?.code === "ETIMEDOUT") throw Error("CLI timed out");
     if (result.error?.code === "ENOBUFS") throw Error("CLI output exceeded 256 KiB");
     if (result.error || result.signal || result.status === null) throw Error("CLI did not exit normally");
-    const outputMatched = spec.fragments.every((part) => result.stdout.includes(part));
+    const missingContainsIndexes = spec.fragments.flatMap((part, index) =>
+      result.stdout.includes(part) ? [] : [index]);
+    const outputMatched = missingContainsIndexes.length === 0;
     return {
       package: spec.name, version: pkg.version, source: preview ? "preview" : "installed",
-      expectedExit: spec.expect, actualExit: result.status, outputMatched,
+      expectedExit: spec.expect, actualExit: result.status, outputMatched, missingContainsIndexes,
       pass: result.status === spec.expect && outputMatched,
     };
   } finally {

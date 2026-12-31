@@ -107,3 +107,10 @@ test("plain npx accepts a single implicit bin with no stdin", (t) => {
   write("README.md", markdown("npx @test/check --help"));
   assert.equal(run(0, { input: undefined, args: ["--help"], expect: 0, contains: "ok" }).pass, true);
 });
+
+test("identifies all missing assertions by index without disclosing their contents", (t) => {
+  const { run } = setup(t);
+  const result = run(1, { contains: ["secret", "line 1", "absent"] });
+  assert.deepEqual(result.missingContainsIndexes, [0, 2]);
+  assert.deepEqual(run(0).missingContainsIndexes, []);
+});
