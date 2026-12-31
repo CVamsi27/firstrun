@@ -6,6 +6,8 @@
 - [x] Exercise plain and piped commands, intentional nonzero exits, output drift, timeouts and oversized output.
 - [x] Bundle reusable checks for ClaimGuard and SunsetScan and verify an offline install.
 
+- [x] Exercise the bundled specs against published ClaimGuard 0.3.3 and SunsetScan 0.4.3 in the [CI matrix](.github/workflows/verify.yml). Update the [fixture lockfile](test/consumers/package-lock.json) deliberately when reviewing another release.
+
 ## Next milestone
 
 1. Use the two specs on each package candidate. Keep the projects' own smoke tests independent so they can run before this tool is published.
